@@ -1,0 +1,55 @@
+{% extends "USER\commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+            <h1 class="display-4">Order History</h1>
+        </div>
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td>#{{ order.id }}</td>
+                                <td>{{ order.created_at|date:"M d, Y" }}</td>
+                                <td>
+                                    {{ order.product.description|truncatechars:30 }}<br>
+                                    <small class="text-muted">{{ order.product.category.name }}</small>
+                                </td>
+                                <td>{{ order.quantity }}</td>
+                                <td>
+                                    <span
+                                        class="badge {% if order.status == 'accepted' %}bg-success{% elif order.status == 'rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                                        {{ order.status|title }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center">No orders found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-12 text-center mt-4">
+                <a href="/user_home" class="btn btn-secondary py-3 px-5">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

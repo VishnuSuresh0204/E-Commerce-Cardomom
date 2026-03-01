@@ -1,0 +1,72 @@
+{% extends "FARMER/commen.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Edit Product Start -->
+<div class="container-fluid contact py-5">
+    <div class="container py-5">
+        <div class="p-5 bg-light rounded">
+            <div class="row g-4">
+
+                <div class="col-12">
+                    <div class="text-center mx-auto" style="max-width: 700px;">
+                        <h1 class="text-primary">Edit Product</h1>
+                        <p class="mb-4">Update your product details.</p>
+                    </div>
+                </div>
+
+                <!-- FORM -->
+                <div class="col-lg-7 mx-auto">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Category -->
+                        <label class="mb-2">Category</label>
+                        <select name="category" class="w-100 form-control border-0 py-3 mb-4" required>
+                            <option value="" disabled>Select Category</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}"
+                                    {% if product.category == cat %}selected{% endif %}>
+                                    {{ cat.name }} - ₹{{ cat.price }}/kg
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <!-- Quantity -->
+                        <label class="mb-2">Quantity (kg)</label>
+                        <input
+                            type="number"
+                            name="quantity"
+                            class="w-100 form-control border-0 py-3 mb-4"
+                            placeholder="Quantity (kg)"
+                            min="1"
+                            value="{{ product.quantity }}"
+                            required
+                        >
+
+                        <!-- Description -->
+                        <label class="mb-2">Description</label>
+                        <textarea
+                            name="description"
+                            class="w-100 form-control border-0 mb-4"
+                            rows="4"
+                            placeholder="Description / Quality Notes"
+                            required
+                        >{{ product.description }}</textarea>
+
+                        <!-- Submit -->
+                        <button
+                            class="w-100 btn form-control border-secondary py-3 bg-white text-primary"
+                            type="submit"
+                        >
+                            Update Product
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Edit Product End -->
+{% endblock %}

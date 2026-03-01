@@ -1,0 +1,255 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>GreenGold - Premium Kerala Cardamom</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Raleway:wght@600;800&display=swap" rel="stylesheet"> 
+
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <link href="/static/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+        <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+        <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/static/css/style.css" rel="stylesheet">
+    </head>
+
+    <body>
+
+        <div class="container-fluid fixed-top">
+            <div class="container topbar bg-primary d-none d-lg-block">
+                <div class="d-flex justify-content-between">
+                    <div class="top-info ps-2">
+                        <small class="me-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> <a href="#" class="text-white">Idukki, Kerala, India</a></small>
+                        <small class="me-3"><i class="fas fa-envelope me-2 text-secondary"></i><a href="#" class="text-white">support@greengold.com</a></small>
+                    </div>
+                    <div class="top-link pe-2">
+                        <a href="#" class="text-white"><small class="text-white mx-2">Export Policy</small>/</a>
+                        <a href="#" class="text-white"><small class="text-white mx-2">Wholesale</small></a>
+                    </div>
+                </div>
+            </div>
+            <div class="container px-0">
+                <nav class="navbar navbar-light bg-white navbar-expand-xl">
+                    <a href="/" class="navbar-brand"><h1 class="text-primary display-6">GreenGold</h1></a>
+                    <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="fa fa-bars text-primary"></span>
+                    </button>
+                    <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                        <div class="navbar-nav mx-auto">
+                            <a href="/farmer_home" class="nav-item nav-link active">Home</a>
+                            <a href="/manage_products" class="nav-item nav-link">Products</a>
+                            <a href="/view_requests" class="nav-item nav-link">Request</a>
+                            <a href="/login" class="nav-item nav-link">logout</a>
+                        </div>
+                        <div class="d-flex m-3 me-0">
+                            <a href="#" class="position-relative me-4 my-auto">
+                                <i class="fa fa-shopping-bag fa-2x"></i>
+                                <span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">0</span>
+                            </a>
+                            <a href="#" class="my-auto">
+                                <i class="fas fa-user fa-2x"></i>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="container-fluid py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row g-5 align-items-center">
+                    <div class="col-md-12 col-lg-7">
+                        <h4 class="mb-3 text-secondary">Pure & Natural Spices</h4>
+                        <h1 class="mb-5 display-3 text-primary">Hand-Picked Premium Green Cardamom</h1>
+                        <p class="fs-5 text-dark mb-5">Experience the world's finest cardamom, sourced directly from the misty hills of Kerala. Our pods are graded by size and color to ensure only the most aromatic pods reach your kitchen.</p>
+                        <a href="#shop-section" class="btn btn-primary border-2 border-secondary py-3 px-5 rounded-pill text-white">Explore Our Grades</a>
+                    </div>
+                    <div class="col-md-12 col-lg-5">
+                        <div id="carouselId" class="carousel slide position-relative" data-bs-ride="carousel">
+                            <div class="carousel-inner" role="listbox">
+                                <div class="carousel-item active rounded">
+                                    <img src="/static/img/Cardamom 3.webp" class="img-fluid w-100 h-100 bg-secondary rounded" alt="First slide">
+                                    <a href="#" class="btn px-4 py-2 text-white rounded">Kerala Special</a>
+                                </div>
+                                <div class="carousel-item rounded">
+                                    <img src="/static/img/CardamomGreen.webp" class="img-fluid w-100 h-100 rounded" alt="Second slide">
+                                    <a href="#" class="btn px-4 py-2 text-white rounded">Export Grade</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid py-5">
+            <div class="container">
+                <div class="bg-light p-5 rounded">
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-seedling fa-3x text-primary mb-3"></i>
+                            <h4>Eco-Friendly Farming</h4>
+                            <p>Grown in biodiversity-rich spice gardens using traditional organic methods.</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-sun fa-3x text-primary mb-3"></i>
+                            <h4>Sun-Dried Quality</h4>
+                            <p>Precisely dried to retain natural green color and high essential oil content.</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="fas fa-box-open fa-3x text-primary mb-3"></i>
+                            <h4>Vacuum Packaging</h4>
+                            <p>Packed in specialized foil to lock in freshness and aroma for months.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div id="shop-section" class="container-fluid fruite py-5">
+    <div class="container py-5">
+        <div class="tab-class text-center">
+
+            <!-- HEADER -->
+            <div class="row g-4">
+                <div class="col-lg-4 text-start">
+                    <h1>Our Grades</h1>
+                </div>
+                <div class="col-lg-8 text-end">
+                    <ul class="nav nav-pills d-inline-flex text-center mb-5">
+                        <li class="nav-item">
+                            <a class="d-flex m-2 py-2 bg-light rounded-pill active"
+                               data-bs-toggle="pill" href="#tab-1">
+                                <span class="text-dark" style="width:130px;">All Cardamom</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="d-flex py-2 m-2 bg-light rounded-pill"
+                               data-bs-toggle="pill" href="#tab-2">
+                                <span class="text-dark" style="width:130px;">Whole Pods</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="d-flex m-2 py-2 bg-light rounded-pill"
+                               data-bs-toggle="pill" href="#tab-3">
+                                <span class="text-dark" style="width:130px;">Seeds</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT -->
+            <div class="tab-content">
+
+                <!-- TAB 1 -->
+                <div id="tab-1" class="tab-pane fade show active p-0">
+                    <div class="row g-4">
+
+                        <!-- PRODUCT 1 -->
+                        <div class="col-md-6 col-lg-4 col-xl-3">
+                            <div class="rounded position-relative fruite-item border border-secondary">
+                                <div class="fruite-img">
+                                    <img src="/static/img/cardamom 5.jpg"
+                                         class="img-fluid w-100 rounded-top"
+                                         alt="8mm Cardamom">
+                                </div>
+                                <div class="text-white bg-secondary px-3 py-1 rounded position-absolute"
+                                     style="top:10px;left:10px;">
+                                    King Size
+                                </div>
+                                <div class="p-4 rounded-bottom">
+                                    <h4>8mm Emperor Bold</h4>
+                                    <p>The largest pods available.</p>
+                                    <div class="d-flex justify-content-between">
+                                        <p class="fs-5 fw-bold mb-0">$28.00 / 500g</p>
+                                        <a href="#" class="btn border border-secondary rounded-pill px-3 text-primary">
+                                            <i class="fa fa-shopping-bag me-2"></i>Buy Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PRODUCT 2 -->
+                        <div class="col-md-6 col-lg-4 col-xl-3">
+                            <div class="rounded position-relative fruite-item border border-secondary">
+                                <div class="fruite-img">
+                                    <img src="/static/img/caedamom7.png"
+                                         class="img-fluid w-100 rounded-top"
+                                         alt="7.5mm Cardamom">
+                                </div>
+                                <div class="text-white bg-secondary px-3 py-1 rounded position-absolute"
+                                     style="top:10px;left:10px;">
+                                    Popular
+                                </div>
+                                <div class="p-4 rounded-bottom">
+                                    <h4>7.5mm Super Bold</h4>
+                                    <p>Best-selling grade.</p>
+                                    <div class="d-flex justify-content-between">
+                                        <p class="fs-5 fw-bold mb-0">$22.00 / 500g</p>
+                                        <a href="#" class="btn border border-secondary rounded-pill px-3 text-primary">
+                                            <i class="fa fa-shopping-bag me-2"></i>Buy Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PRODUCT 3 -->
+                        <div class="col-md-6 col-lg-4 col-xl-3">
+                            <div class="rounded position-relative fruite-item border border-secondary">
+                                <div class="fruite-img">
+                                    <img src="/static/img/Black_Cardamom_Mangalore_Spice.jpg"
+                                         class="img-fluid w-100 rounded-top"
+                                         alt="Black Cardamom">
+                                </div>
+                                <div class="text-white bg-secondary px-3 py-1 rounded position-absolute"
+                                     style="top:10px;left:10px;">
+                                    Smokey
+                                </div>
+                                <div class="p-4 rounded-bottom">
+                                    <h4>Black Cardamom</h4>
+                                    <p>Rich smokey aroma.</p>
+                                    <div class="d-flex justify-content-between">
+                                        <p class="fs-5 fw-bold mb-0">$77.00 / 500g</p>
+                                        <a href="#" class="btn border border-secondary rounded-pill px-3 text-primary">
+                                            <i class="fa fa-shopping-bag me-2"></i>Buy Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>                  <a href="#" class="btn border border-secondary rounded-pill px-3 text-primary"><i class="fa fa-shopping-bag me-2 text-primary"></i> Buy Now</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> </div> </div> </div>
+    </div>
+</div>
+        </div>
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/static/lib/easing/easing.min.js"></script>
+        <script src="/static/lib/waypoints/waypoints.min.js"></script>
+        <script src="/static/lib/lightbox/js/lightbox.min.js"></script>
+        <script src="/static/lib/owlcarousel/owl.carousel.min.js"></script>
+        <script src="/static/js/main.js"></script>
+    </body>
+</html>

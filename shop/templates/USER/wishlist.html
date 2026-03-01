@@ -1,0 +1,50 @@
+{% extends "USER/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+            <h1 class="display-4">My Wishlist</h1>
+        </div>
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in wishlist_items %}
+                            <tr>
+                                <td>{{ item.product.description|truncatechars:30 }}</td>
+                                <td>{{ item.product.category.name }}</td>
+                                <td>₹{{ item.product.category.price }}</td>
+                                <td>
+                                    <a href="/cart/add/?id={{ item.product.id }}"
+                                        class="btn btn-primary btn-sm me-2">Add to Cart</a>
+                                    <a href="/wishlist/remove/?id={{ item.product.id }}"
+                                        class="btn btn-danger btn-sm">Remove</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center">Your wishlist is empty.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-12 mt-4 text-center">
+                <a href="/" class="btn btn-secondary py-3 px-5">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

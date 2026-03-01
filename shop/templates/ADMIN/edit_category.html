@@ -1,0 +1,58 @@
+{% extends "ADMIN/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+
+        <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+            <h1 class="display-4">Edit Category</h1>
+            <p>Update category details.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-6">
+                <form method="post" enctype="multipart/form-data" class="p-5 bg-light rounded">
+
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label">Category Name</label>
+                        <input type="text" name="name" class="form-control" value="{{ category.name }}" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Price per Kg (₹)</label>
+                        <input type="number" name="price" step="0.01" class="form-control" value="{{ category.price }}"
+                            required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Current Image</label><br>
+                        {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="{{ category.name }}" class="img-fluid mb-2"
+                            style="max-height: 100px;">
+                        {% else %}
+                        <p class="text-muted">No image uploaded.</p>
+                        {% endif %}
+                        <label class="form-label mt-2">Change Image (optional)</label>
+                        <input type="file" name="image" class="form-control" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-3">
+                        Update Category
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <a href="/view_categories" class="text-secondary">
+                            Cancel
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

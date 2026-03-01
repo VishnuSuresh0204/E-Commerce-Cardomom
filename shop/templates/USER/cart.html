@@ -1,0 +1,73 @@
+{% extends "USER\commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+            <h1 class="display-4">My Cart</h1>
+        </div>
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Unit Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart_items %}
+                            <tr>
+                                <td>
+                                    <p class="mb-0 fw-bold">{{ item.product.description|truncatechars:20 }}</p>
+                                    <small>{{ item.product.category.name }}</small>
+                                </td>
+                                <td>₹{{ item.product.category.price }}</td>
+                                <td>
+                                    <form action="/cart/update/" method="POST" class="d-flex align-items-center">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="cart_id" value="{{ item.id }}">
+                                        <input type="number" name="quantity"
+                                            class="form-control form-control-sm text-center border-0 me-2"
+                                            value="{{ item.quantity }}" min="1" style="width: 60px;">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary"><i
+                                                class="fa fa-sync-alt"></i></button>
+                                    </form>
+                                </td>
+                                <td>{% widthratio item.product.category.price 1 item.quantity %}
+                                    <!-- Approximate dynamic calculation, real total in backend -->
+                                </td>
+                                <td>
+                                    <a href="/cart/remove/?id={{ item.id }}" class="btn btn-danger btn-sm"><i
+                                            class="fa fa-times"></i></a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center">Your cart is empty.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {% if cart_items %}
+            <div class="col-12 mt-4 text-end">
+                <h4>Grand Total: ₹{{ total }}</h4>
+                <a href="/checkout/" class="btn btn-primary py-3 px-5 text-uppercase">Proceed to Checkout</a>
+            </div>
+            {% else %}
+            <div class="col-12 mt-4 text-center">
+                <a href="/" class="btn btn-secondary py-3 px-5">Continue Shopping</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

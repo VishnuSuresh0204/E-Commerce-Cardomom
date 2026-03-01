@@ -1,0 +1,65 @@
+{% extends "ADMIN/commen.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+
+        <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+            <h1 class="display-4">Add Category</h1>
+            <p>Create a new cardamom category.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-6">
+                <form method="post"
+                      enctype="multipart/form-data"
+                      class="p-5 bg-light rounded">
+
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label">Category Name</label>
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="e.g. 8mm Bold"
+                               required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Price per Kg (₹)</label>
+                        <input type="number"
+                               name="price"
+                               step="0.01"
+                               class="form-control"
+                               placeholder="e.g. 1500"
+                               required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Category Image (optional)</label>
+                        <input type="file"
+                               name="image"
+                               class="form-control"
+                               accept="image/*">
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100 py-3">
+                        Add Category
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <a href="/view_categories" class="text-secondary">
+                            Cancel
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

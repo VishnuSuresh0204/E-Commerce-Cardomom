@@ -1,0 +1,59 @@
+{% extends "commen.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Registration Start -->
+<div class="container-fluid contact py-5">
+    <div class="container py-5">
+        <div class="p-5 bg-light rounded">
+            <div class="row g-4">
+
+                <div class="col-12">
+                    <div class="text-center mx-auto" style="max-width: 700px;">
+                        <h1 class="text-primary">Farmer Registration</h1>
+                        <p class="mb-4">Join as a farmer to sell your premium cardamom.</p>
+
+                        {% if msg %}
+                        <div class="alert alert-danger">
+                            {{ msg }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- FORM -->
+                <div class="col-lg-7 mx-auto">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <input type="text" name="username" class="w-100 form-control border-0 py-3 mb-4"
+                            placeholder="Username" required>
+
+                        <input type="password" name="password" class="w-100 form-control border-0 py-3 mb-4"
+                            placeholder="Password" required>
+
+                        <input type="email" name="email" class="w-100 form-control border-0 py-3 mb-4"
+                            placeholder="Email" required>
+
+                        <input type="text" name="name" class="w-100 form-control border-0 py-3 mb-4"
+                            placeholder="Full Name" required>
+
+                        <input type="text" name="phone" class="w-100 form-control border-0 py-3 mb-4"
+                            placeholder="Phone Number" required>
+
+                        <textarea name="address" class="w-100 form-control border-0 mb-4" rows="4" placeholder="Address"
+                            required></textarea>
+
+                        <button class="w-100 btn form-control border-secondary py-3 bg-white text-primary"
+                            type="submit">
+                            Register as Farmer
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Registration End -->
+{% endblock %}
